@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoDownloader Pro - تحميل الفيديوهات بجودة عالية</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- شيفرة Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9216149485146697" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- الإعلان العلوي -->
+    <div class="ad-container top-ad">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-9216149485146697"
+             data-ad-slot="1234567890"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🎬 <span class="gradient-text">VideoDownloader Pro</span></h1>
+            <p class="subtitle">حمّل الفيديوهات من يوتيوب، تيك توك، فيسبوك، تويتر، انستغرام والمزيد...</p>
+        </header>
+
+        <div class="input-section">
+            <textarea id="urlInput" placeholder="ضع الروابط هنا... (كل رابط في سطر)" rows="4"></textarea>
+            <div class="options-panel">
+                <div class="option-group">
+                    <label>نوع التحميل:</label>
+                    <select id="downloadType">
+                        <option value="video">فيديو</option>
+                        <option value="audio">صوت فقط</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>الصيغة المطلوبة:</label>
+                    <select id="formatSelect" disabled>
+                        <option value="">اختر الصيغة...</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label>الجودة:</label>
+                    <select id="qualitySelect" disabled>
+                        <option value="">اختر الجودة...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button id="fetchInfoBtn" class="btn primary">🔍 عرض المعلومات</button>
+                <button id="downloadBtn" class="btn success" disabled>⬇️ بدء التحميل</button>
+                <button id="cancelBtn" class="btn danger" style="display:none;">✖ إلغاء</button>
+            </div>
+        </div>
+
+        <!-- لوحة المعلومات -->
+        <div id="infoPanel" class="info-panel" style="display: none;">
+            <div class="info-header">
+                <h2>معلومات الوسائط</h2>
+                <span class="badge" id="mediaType">فيديو</span>
+            </div>
+            <div class="info-content">
+                <img id="thumbnail" src="" alt="صورة مصغرة">
+                <div class="info-details">
+                    <h3 id="title"></h3>
+                    <p id="duration"></p>
+                    <div id="playlistVideos" style="display: none;">
+                        <h4>فيديوهات قائمة التشغيل:</h4>
+                        <ul id="playlistItems"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- إعلان وسط (اختياري) -->
+        <div class="ad-container mid-ad">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-9216149485146697"
+                 data-ad-slot="0987654321"
+                 data-ad-format="rectangle"
+                 data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+
+        <!-- شريط التقدم -->
+        <div id="progressSection" style="display: none;">
+            <div class="progress-header">
+                <span>جاري التحميل...</span>
+                <span id="progressSpeed"></span>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div id="batchProgress" class="batch-progress"></div>
+        </div>
+
+        <!-- رابط التحميل -->
+        <div id="downloadLink" class="download-link"></div>
+
+        <!-- سجل التحميلات -->
+        <div class="history-section">
+            <h3>📋 آخر التحميلات</h3>
+            <ul id="historyList"></ul>
+        </div>
+    </div>
+
+    <!-- إعلان جانبي (يظهر فقط في الشاشات الكبيرة) -->
+    <div class="ad-container side-ad">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-9216149485146697"
+             data-ad-slot="1122334455"
+             data-ad-format="rectangle"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- الإعلان السفلي -->
+    <div class="ad-container bottom-ad">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-9216149485146697"
+             data-ad-slot="5566778899"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
